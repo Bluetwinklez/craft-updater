@@ -17,6 +17,8 @@ Test yayını için aynı komutlarda `-Channel test` kullanın. İlk test sıras
 
 Launcher yerel prova için `CRAFT_HUB_CATALOG_DIR` üzerinden doğrulanmış bir çift alabilir. Dizin `stable` veya `test` olmalı ve kardeş `icons` dizini bulunmalıdır. Test derlemesine `CRAFT_HUB_CATALOG_CHANNEL=test` verin. Kanal seçimi çalışma zamanında değiştirilemez.
 
+Yayımlanmış sıra 2 pilotu için temiz Sandbox ya da VM’de aynı test Hub’ını önce ağ kapalıyken başlatın. Böylece imzalı gömülü sıra 1 ile dokuz kart açılır. Sonra ağı açıp Hub’ı yeniden başlatın ve sıra 2’den gelen onuncu programı denetleyin.
+
 ## Anahtarlar
 
 Özel anahtarlar `%USERPROFILE%\.craft-hub\catalog-signing.key` ve `%USERPROFILE%\.craft-hub\test-signing.key` konumundadır. Kullanıcı erişimine açık olan bu dosyaları sürüm kontrolüne eklemeyin. Yedeğini çevrimdışı, şifreli bir USB’de kullanıcı saklar.
