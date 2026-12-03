@@ -47,3 +47,11 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 ## Görev 1'e not
 
 Katalog yolu ve ikon ağı Görev 2 kapsamındaki dosyalarda değişti. Haber, genel release feed, ekran görüntüsü ve diğer üst proje uç noktaları Görev 1’in dosyalarındadır. Hub’ın bütün ağ trafiği ve görünen marka doğrulaması bu katmandaki değişiklikleri de gerektirir. Bazı üst proje testleri artık gömülmeyen uygulamaları veya ekran görüntülerini fixture olarak kullanıyor.
+
+## 4 Aralık 2026 · Sonuç
+
+Launcher [PR #1](https://github.com/Bluetwinklez/craft-launcher/pull/1) güncel ana dal üzerine alındı. Birleşme SHA: 6343a808c713af90d8101233eb96eaefb0b67e9a. Doğrulanan dal başı: 249e853d48cb772925ffa8fd74ef62bf9979e214.
+
+- Windows 11 x64 üzerinde biçim, tam workspace Clippy ve tam workspace testleri geçti. Çekirdekte 100, Windows yerel katmanında 642, arayüz birimlerinde 189 ve ana arayüz entegrasyon paketinde 173 test geçti.
+- Windows egui testinde imzalı test kataloğu dokuz karttan on karta geçti. Onuncu kart Craft Hub Test App olarak göründü.
+- **Denenemedi.** Windows Sandbox ve Hyper-V kapalı. MSI kurulumu, Windows Installer kaydından algılama ve uygulamayı açma uçtan uca doğrulanmadı.
