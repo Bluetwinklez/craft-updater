@@ -16,10 +16,10 @@ Bu akış Windows x64 kararlı MSI yayınları içindir. Kaynak depo [Bluetwinkl
 4. Aynı sürüm için iş akışını `channel=test` girdisiyle çalıştır. Bu derleme test deposunu hedeflemelidir. Test deposundaki yayın yayımlandığında şu komutla doğrula.
 
    ```powershell
-   .\tools\check-release.ps1 -Repo Bluetwinklez/filmcraft-releases-test -Tag v0.21.1 -AllowTestSignature
+   .\tools\check-release.ps1 -Repo Bluetwinklez/filmcraft-releases-test -Tag v0.21.1 -AllowTestSignature -Publisher 'FilmCraft Reels Test'
    ```
 
-   Test işinde oluşturulan geçici sertifikanın açık `.cer` dosyasını iş akışından al ve yalnızca Windows Sandbox veya anlık görüntüsü alınmış test VM’inin güvenilir kök deposuna ekle. Önceki test sürümünden aynı kanaldaki yeni kararlı sürüme güncellemeyi ve uygulamanın yeniden açılmasını [kabul matrisine](acceptance-matrix.md) göre doğrula. `-AllowTestSignature` seçeneğini kararlı yayın denetiminde kullanma.
+   Test işinde oluşturulan geçici sertifikanın açık `.cer` dosyasını iş akışından al ve yalnızca Windows Sandbox veya anlık görüntüsü alınmış test VM’inin güvenilir kök deposuna ekle. Önceki test sürümünün EXE imzası ve yeni MSI’ın imzası Windows tarafından kabul edilmeli ve sertifika özne adları eşleşmelidir. Güncellemeyi ve uygulamanın yeniden açılmasını [kabul matrisine](acceptance-matrix.md) göre doğrula. `-AllowTestSignature` seçeneğini kararlı yayın denetiminde kullanma. Test yayıncı adı dağıtım iş akışındaki geçici sertifikayı izler. [Yayıncı adı kararı](https://github.com/Bluetwinklez/craft-updater/issues/5)
 5. Test kanalı geçtikten ve kararlı taslak denetlendikten sonra depo sahibi kararlı taslağı yayımlar. Yayın sonrası aynı komutu `-ExpectDraft` olmadan çalıştır.
 
 Yerel inceleme için `-Path` kullan. `-Tag` verirsen MSI ve dosya adı bu etiketle karşılaştırılır. Yerel klasörün yayın durumu ve GitHub özeti için GitHub üzerinden de denetim yap.
@@ -30,7 +30,7 @@ Yerel inceleme için `-Path` kullan. `-Tag` verirsen MSI ve dosya adı bu etiket
 
 ## Hatalı sürümü geri çekme
 
-Craft-update, GitHub’ın `releases/latest` adresini okur ve taslakları veya ön sürümleri atlar. Hatalı yayını ön sürüme çevir veya sil. Ardından kararlı deponun `releases/latest` sonucunda hatalı etiketin sunulmadığını doğrula. Bu işlem yeni istemcilere sunumu durdurur. Daha önce indirilmiş ancak kurulmamış paketlerin davranışı için [craft-update analizine](craft-update-analysis.md) bak.
+Hatalı yayını ön sürüme çevir veya sil. Ardından kararlı deponun `releases/latest` sonucunda hatalı etiketin sunulmadığını doğrula. Sabitlenmiş FilmCraft istemci yolu `releases?per_page=30` listesini kullanır, taslakları ve ön sürümleri atlar. Hatalı etiketin o listede de kararlı yayın olarak kalmadığını doğrula. Bu işlem yeni istemcilere sunumu durdurur. İndirilmiş ancak kurulmamış paketler için [craft-update analizine](craft-update-analysis.md#7-hatalı-bir-yayının-geri-çekilmesi) bak. [API yolu kararı](https://github.com/Bluetwinklez/craft-updater/issues/2)
 
 ## Düzeltilmiş sürüm
 
