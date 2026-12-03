@@ -5,7 +5,7 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 | Depo | Taban | Sonuç |
 | --- | --- | --- |
 | craft-updater | `910876d` | [PR #10](https://github.com/Bluetwinklez/craft-updater/pull/10), squash `d71959136b9f66450c11b023522b690d1cb4f1f3` |
-| craft-launcher | `b66948621694f54593a35aeb134269eb07d6d070` | [PR #1](https://github.com/Bluetwinklez/craft-launcher/pull/1), baş `f1899daf980939a40dbe63bde8f6a2ad8ef05a54` |
+| craft-launcher | `b66948621694f54593a35aeb134269eb07d6d070` | [PR #1](https://github.com/Bluetwinklez/craft-launcher/pull/1), baş `b6cd712754235033509620e71a56e778753f0f56` |
 | craft-hub-test-app | Yeni depo | `c216ddd955a49e9b43227c1bdbde451d48aed579`, [v0.1.0 test yayını](https://github.com/Bluetwinklez/craft-hub-test-app/releases/tag/v0.1.0) |
 
 ## Geçen kontroller
@@ -36,6 +36,9 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 - Windows Installer COM ile yayımlanmış MSI’ın Template Summary alanı `x64;1033` olarak okundu. `cargo test --offline --locked --jobs 1 -p artcraft-launcher-native --lib install::community_msi::tests` ile imzalayan, dosya özeti ve x86 reddi kontrolleri geçti.
 - Yayımlanan test kataloğunun TOML baytları ve imzası Rust fixture ile eşleşti. Kararlı kanal fixture’ı reddetti. `CRAFT_HUB_CATALOG_CHANNEL=test` ile çalıştırılan `published_test_catalog_persists_and_cannot_be_rolled_back` testi, 10 uygulamanın çevrimdışı kalıcılığını ve eski dokuz uygulamalı imzalı kataloğun reddini doğruladı.
 - Tek derleme işiyle başlatılan workspace tekrarı, kapsam dışı Clippy ve fixture engelleri devam ederken hedefli testlere derleme kilidini vermek için `craft-ui-contract` derlenirken durduruldu.
+
+- Görev 1 dosyasındaki bilinen `dead_code` uyarısı yalnızca teşhis koşusunda ayrıldığında yerel katalog kodunda gereksiz bir `return` bulundu ve kaldırıldı. Aynı yerel teşhis koşusu geçti. Zorunlu Clippy koşusu `details.rs` uyarısı nedeniyle hâlâ başarısız.
+- Son Launcher commit’inde test kataloğu derlemesiyle 5 çekirdek ve 5 yerel katman testi geçti. Bu koşu katalog imzası, kanal ayrımı, çevrimdışı geri alma ve MSI mimarisi ile imzalayan kontrollerini kapsadı.
 
 ## Pilot sonucu
 
