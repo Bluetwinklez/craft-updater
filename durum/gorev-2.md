@@ -5,7 +5,7 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 | Depo | Taban | Sonuç |
 | --- | --- | --- |
 | craft-updater | `910876d` | [PR #10](https://github.com/Bluetwinklez/craft-updater/pull/10), squash `d71959136b9f66450c11b023522b690d1cb4f1f3` |
-| craft-launcher | `b66948621694f54593a35aeb134269eb07d6d070` | [PR #1](https://github.com/Bluetwinklez/craft-launcher/pull/1), baş `6dda508fbf0a7e8e5322811c5b79fdbbacddf0d9` |
+| craft-launcher | `b66948621694f54593a35aeb134269eb07d6d070` | [PR #1](https://github.com/Bluetwinklez/craft-launcher/pull/1), baş `f1899daf980939a40dbe63bde8f6a2ad8ef05a54` |
 | craft-hub-test-app | Yeni depo | `c216ddd955a49e9b43227c1bdbde451d48aed579`, [v0.1.0 test yayını](https://github.com/Bluetwinklez/craft-hub-test-app/releases/tag/v0.1.0) |
 
 ## Geçen kontroller
@@ -30,6 +30,12 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 - 4 Aralık 2026. Son Windows yerel katman koşusunda 613 test geçti, 27 test başarısız oldu, 3 test atlandı. Kalan hatalar eski Nightly, katalog sırası, ekran görüntüsü ve katalog dışındaki uygulamalara bağlı fixture’larda. Görev 2 dosyalarındaki eski uygulamalara bağlı iki test güncellendi.
 - `cargo test --locked --workspace` işlemi `ash` derlenirken bellek ayıramadığı için durdu. Hedefli canlı katalog derlemesi ve testlerinde toplam 15 test geçti.
 - Tekrar çalıştırılabilir anahtar izni düzeltmesi [PR #11](https://github.com/Bluetwinklez/craft-updater/pull/11) ile birleşti. Squash `2f201812464eaaf0d5279494dfb0608891c954d5`.
+
+## Son MSI ve katalog kontrolleri
+
+- Windows Installer COM ile yayımlanmış MSI’ın Template Summary alanı `x64;1033` olarak okundu. `cargo test --offline --locked --jobs 1 -p artcraft-launcher-native --lib install::community_msi::tests` ile imzalayan, dosya özeti ve x86 reddi kontrolleri geçti.
+- Yayımlanan test kataloğunun TOML baytları ve imzası Rust fixture ile eşleşti. Kararlı kanal fixture’ı reddetti. `CRAFT_HUB_CATALOG_CHANNEL=test` ile çalıştırılan `published_test_catalog_persists_and_cannot_be_rolled_back` testi, 10 uygulamanın çevrimdışı kalıcılığını ve eski dokuz uygulamalı imzalı kataloğun reddini doğruladı.
+- Tek derleme işiyle başlatılan workspace tekrarı, kapsam dışı Clippy ve fixture engelleri devam ederken hedefli testlere derleme kilidini vermek için `craft-ui-contract` derlenirken durduruldu.
 
 ## Pilot sonucu
 
