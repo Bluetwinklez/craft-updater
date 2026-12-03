@@ -1,6 +1,6 @@
 # Craft Hub Görev 4 durumu
 
-3 Aralık 2026 (TSİ). Windows 11 x64, Windows PowerShell ve Rust stable x86_64-pc-windows-msvc.
+3–4 Aralık 2026 (TSİ). Windows 11 x64, PowerShell ve Rust stable x86_64-pc-windows-msvc.
 
 | Depo | Taban | Sonuç |
 | --- | --- | --- |
@@ -12,17 +12,19 @@
 - `gh api rate_limit` ile çekirdek kotası denetlendi. GitHub Issues API kullanılarak yedi uygulamada 18.136 açık kayıt alındı. Bu sayı PR'ları, bot kayıtlarını ve bir sayfalama tekrarını da içerir. Bunlar elendikten ve raporlar önceliklendirildikten sonra tablolarda 64 satır kaldı.
 - Açık issue metinleri, uygulamaların sabitlenen kaynak commit'leri ve ilgili `Cargo.lock` dosyaları karşılaştırıldı. Çakışan belirtiler [ortak bulgulara](../triage/ortak.md) bağlandı.
 - `cargo test -p craft-font-catalog --lib named_`, taban kaynak üzerinde iki beklenen ad çözümleme hatasını gösterdi. Düzeltmelerle `cargo test -p craft-font-catalog` 44 birim ve 2 dokümantasyon testini geçti. `cargo clippy -p craft-font-catalog --all-targets -- -D warnings` geçti.
+- Rustfmt, 252 çalışma alanı üyesi için 12 üyelik gruplarla çalıştırıldığında bütün gruplar geçti.
+- DeckCraft ve VectorCraft hedefli testleri tabanda beklenen iki hatayı gösterdi ve geçici yerel `[patch]` ile geçti. Kaynak ve bağımlılık SHA'ları ile test komutları [ortak bulgularda](../triage/ortak.md).
 
 ## Kaldı veya denenemedi
 
 - Taban `cargo fmt --all -- --check` denemesi Windows komut uzunluğu sınırına takıldı (işletim sistemi hatası 206).
-- Taban `cargo clippy --workspace --all-targets -- -D warnings`, `craft-develop` içindeki mevcut Clippy uyarıları nedeniyle başarısız oldu.
+- Taban `cargo clippy --workspace --all-targets -- -D warnings`, `craft-develop` ve `craft-raster3d` içindeki Clippy uyarılarına takıldı. Son commit'te çalışma alanı Clippy denemesi `craft-font-manager/src/picker/rank.rs:238` uyarısında durdu. Bu kaynak dosya tabanla aynı.
 - Windows Sandbox ve Hyper-V kapalı. Windows MSI ve konuk kurulum denemeleri yapılmadı.
-- Aynı nedeni iki tüketicide doğrulayan yerel `[patch]` koşuları sürüyor. Birleşmiş ortak düzeltme SHA'sı henüz yok.
+- `cargo test --workspace` yeniden çalıştırılıyor. Birleşmiş ortak düzeltme SHA'sı henüz yok.
 
 ## Kalan işler
 
-- Yerel ortak hata tekrarını ve iki tüketici doğrulamasını tamamla. Crate ve çalışma alanı sonuçlarını PR'a ekle.
+- Çalışma alanı test sonucunu PR'a ekle.
 - Ortak kütüphane PR'ının squash SHA'sını [ortak bulgulara](../triage/ortak.md) kaydet. Triyaj PR'ını güncel `origin/main` üzerine alıp birleştir.
 
 ## Beş görevden sonraki tur
