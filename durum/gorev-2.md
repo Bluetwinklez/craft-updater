@@ -5,7 +5,7 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 | Depo | Taban | Sonuç |
 | --- | --- | --- |
 | craft-updater | `910876d` | [PR #10](https://github.com/Bluetwinklez/craft-updater/pull/10), squash `d71959136b9f66450c11b023522b690d1cb4f1f3` |
-| craft-launcher | `b66948621694f54593a35aeb134269eb07d6d070` | [PR #1](https://github.com/Bluetwinklez/craft-launcher/pull/1), baş `033a583b7efd0982de0ad11a7894a951c5520c8f` |
+| craft-launcher | `b66948621694f54593a35aeb134269eb07d6d070` | [PR #1](https://github.com/Bluetwinklez/craft-launcher/pull/1), baş `6dda508fbf0a7e8e5322811c5b79fdbbacddf0d9` |
 | craft-hub-test-app | Yeni depo | `c216ddd955a49e9b43227c1bdbde451d48aed579`, [v0.1.0 test yayını](https://github.com/Bluetwinklez/craft-hub-test-app/releases/tag/v0.1.0) |
 
 ## Geçen kontroller
@@ -26,6 +26,10 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 
 - `cargo clippy --locked --workspace --all-targets -- -D warnings`, Görev 1 kapsamındaki `crates/core/src/details.rs` dosyasının kullanılmayan `shot` yardımcısı yüzünden durdu.
 - Son geniş çekirdek koşusunda 95 test geçti, 5 test kaldı ve 1 test zaten atlanmıştı. Kalan `details.rs`, `feed.rs` ve `release.rs` testleri ekran görüntüsü veya artık gömülmeyen eski uygulamaları bekledi. Katalog kapsamındaki kart testleri geçti. Yayımlanan adresle yeniden derlemede 11 çekirdek ve 4 Windows yerel katman testi geçti. Launcher PR’ı taslak.
+
+- 4 Aralık 2026. Son Windows yerel katman koşusunda 613 test geçti, 27 test başarısız oldu, 3 test atlandı. Kalan hatalar eski Nightly, katalog sırası, ekran görüntüsü ve katalog dışındaki uygulamalara bağlı fixture’larda. Görev 2 dosyalarındaki eski uygulamalara bağlı iki test güncellendi.
+- `cargo test --locked --workspace` işlemi `ash` derlenirken bellek ayıramadığı için durdu. Hedefli canlı katalog derlemesi ve testlerinde toplam 15 test geçti.
+- Tekrar çalıştırılabilir anahtar izni düzeltmesi [PR #11](https://github.com/Bluetwinklez/craft-updater/pull/11) ile birleşti. Squash `2f201812464eaaf0d5279494dfb0608891c954d5`.
 
 ## Pilot sonucu
 
