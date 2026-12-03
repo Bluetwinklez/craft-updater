@@ -1,0 +1,20 @@
+<Configuration>
+  <Networking>Enable</Networking>
+  <VGpu>Disable</VGpu>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>TEST_ENV_PATH</HostFolder>
+      <SandboxFolder>C:\CraftUpdaterTest\source</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>RESULTS_PATH</HostFolder>
+      <SandboxFolder>C:\CraftUpdaterTest\results</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -NoExit -File C:\CraftUpdaterTest\source\sandbox\prepare.ps1</Command>
+  </LogonCommand>
+</Configuration>
