@@ -1,9 +1,14 @@
-# craft-updater
+# Craft Hub takip deposu
 
-FilmCraft Reels’in Windows x64 kararlı MSI dağıtımı için yayın denetimi, yayın kılavuzu ve kabul testi kaynakları. FilmCraft Reels’in kaynak kodu [filmcraft-reels](https://github.com/Bluetwinklez/filmcraft-reels) deposundadır. Paketler [kararlı yayın deposunda](https://github.com/Bluetwinklez/filmcraft-releases) ve [test yayın deposunda](https://github.com/Bluetwinklez/filmcraft-releases-test) dağıtılır.
+Craft Hub'ın kataloglarını, uygulama triyajını ve görev durumunu burada takip ediyoruz. FilmCraft Reels yayın denetimi ve Windows kabul kaynakları da bu depoda.
+
+FilmCraft Reels’in kaynak kodu [filmcraft-reels](https://github.com/Bluetwinklez/filmcraft-reels) deposundadır. Paketlerin yayın hedefleri [kararlı yayın deposu](https://github.com/Bluetwinklez/filmcraft-releases) ve [test yayın deposu](https://github.com/Bluetwinklez/filmcraft-releases-test).
 
 | Klasör | İçerik |
 | --- | --- |
+| `catalog/` | Craft Hub kararlı ve test katalogları ile imzaları |
+| `triage/` | [Uygulama tabloları ve ortak kütüphane incelemesi](triage/README.md) |
+| `durum/` | [Görev 4](durum/gorev-4.md) dahil görev sonuçları ve doğrulama durumu |
 | `docs/` | [Yayın kılavuzu](docs/RELEASING.md), [güncelleyici analizi](docs/craft-update-analysis.md) ve [kabul matrisi](docs/acceptance-matrix.md) |
 | `tools/` | [Yayın denetleyicisi](tools/check-release.ps1) ve WiX 5 ile örnek paket üreten [Pester testleri](tools/tests/) |
 | `test-env/` | Windows Sandbox ve VM kabul ortamı (Görev 5) |
