@@ -4,8 +4,8 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 
 | Depo | Taban | Sonuç |
 | --- | --- | --- |
-| craft-updater | `910876d` | `hub-2/catalog` |
-| craft-launcher | `b66948621694f54593a35aeb134269eb07d6d070` | `hub-2/signed-catalog` |
+| craft-updater | `910876d` | [PR #10](https://github.com/Bluetwinklez/craft-updater/pull/10), squash `d71959136b9f66450c11b023522b690d1cb4f1f3` |
+| craft-launcher | `b66948621694f54593a35aeb134269eb07d6d070` | [PR #1](https://github.com/Bluetwinklez/craft-launcher/pull/1), baş `834b167` |
 | craft-hub-test-app | Yeni depo | `c216ddd955a49e9b43227c1bdbde451d48aed579`, [v0.1.0 test yayını](https://github.com/Bluetwinklez/craft-hub-test-app/releases/tag/v0.1.0) |
 
 ## Geçen kontroller
@@ -17,6 +17,10 @@ Tarih 3 Aralık 2026. Ortam Windows 11 x64, PowerShell 7, Rust stable ve WiX 5.0
 - Windows SDK SignTool ile MSI imzalandı. `Get-AuthenticodeSignature` imzalayanı `CN=Craft Hub Test App` olarak bildirdi. Ana makinede test sertifikasına güven verilmedi.
 - Yüklenen MSI özeti GitHub release digest alanında doğrulandı: `ae6a3772047c04d640a84bb51805b36ed6cf565c29b15e424aaac494999fd356`.
 - Launcher yerel katmanında katalog önbelleği ve MSI güvenlik için dört hedefli test geçti. Launcher çekirdeğinde `cargo test -p artcraft-launcher-core hosted_catalog::tests --locked` ilk katalog koruma testlerini geçirdi.
+
+- GitHub raw adreslerinde kararlı 9 ve test 10 satırının imzaları ve ikon SHA-256 değerleri doğrulandı.
+- `catalog/keys.ps1` tekrar çalıştırıldı. İki mevcut açık anahtar aynı kaldı ve Windows ACL denetimi geçti.
+- Gerçek imzalı test fixture’ı ile test kanalında 9 → 10 uygulama verisi doğrulandı.
 
 ## Pilot sonucu
 

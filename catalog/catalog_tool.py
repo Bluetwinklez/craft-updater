@@ -92,8 +92,11 @@ def export_keys(args):
         key = private_key(path)
         pem = key.public_key().public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo)
         suffix = "-test" if channel == "test" else ""
-        (args.launcher / "crates/core/assets" / f"launcher-catalog{suffix}-public-key.pem").write_bytes(pem)
-        (ROOT / f"{channel}-public-key.pem").write_bytes(pem)
+        files = (args.launcher / "crates/core/assets" / f"launcher-catalog{suffix}-public-key.pem",
+                 ROOT / f"{channel}-public-key.pem")
+        for out in files:
+            if not out.is_file() or out.read_bytes().replace(b"\r\n", b"\n") != pem:
+                out.write_bytes(pem)
 
 
 def encoded(value):
