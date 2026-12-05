@@ -18,3 +18,9 @@ Altı hedefli Rust regresyon testi ve iki Reels kimlik testi geçti. Her iki uyg
 ## Sonraki tur
 
 Kalan 10 PDFCraft ve 12 FilmCraft adayı triyaj tablolarında izleniyor. FilmCraft #5470 ortak codec kütüphanesine iletilmek üzere işaretlendi. Fork MSI üretimi, imzalama, katalog değişikliği ve kurulum deneyi sonraki dağıtım turuna ait.
+
+## Teslim
+
+- PDFCraft değişiklikleri [PR #1](https://github.com/Bluetwinklez/pdfcraft/pull/1) ile ana dala alındı. [59d95b3c](https://github.com/Bluetwinklez/pdfcraft/commit/59d95b3c0ab205876a72957115f128eeae85d339)
+- FilmCraft değişiklikleri [PR #6](https://github.com/Bluetwinklez/filmcraft-reels/pull/6) ile ana dala alındı. [a66eddef](https://github.com/Bluetwinklez/filmcraft-reels/commit/a66eddef0dcfeee71f1f144801280b8ddf3a4c08)
+- 5 Aralık’ta kullanıcı tam testleri sonraya bıraktı. İki çalışmayı durdurduk. PDFCraft’ta ilk tam çalışmada üç otomasyon testi kaldı ve takip düzeltmesi birleştirildi. FilmCraft’ta paralel koşuda kalan bir test tek başına geçti. Tam testlerin sonucu açık.
