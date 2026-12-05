@@ -4,7 +4,7 @@
 
 | Depo | Taban | Sonuç |
 | --- | --- | --- |
-| craft-updater | `9305bf8155161746692360eb88b1932fea68a68f` | [Triyaj PR #9](https://github.com/Bluetwinklez/craft-updater/pull/9) |
+| craft-updater | `44d79daeb6e9c136219aee54664b36918e90eb66` | [Triyaj PR #9](https://github.com/Bluetwinklez/craft-updater/pull/9), squash `71d9c4e7bdac83e4c76a33c01b57eb7b86793e79` |
 | craft-libs | `d12956345a0a58dca113edfe85cbf8ac4b27fe25` | [PR #1](https://github.com/Bluetwinklez/craft-libs/pull/1), squash `07e94b0fb0dd17855b090d26ba2eab60063e0bbc` |
 
 İlk başarısız testler kütüphanenin `36477e6f95af223080541ac9c2b42f58d3aeed09` tabanında çalıştırıldı. Son tabanın Git ağaç kimliği aynı (`9a569ce87514f9eaba0a7974e801525885e69107`). İki tüketicide sınanan düzeltmenin ağacı da PR'ın son commit'i `e3395f130821916a2ae73773276debef3f33afd5` ile aynı.
