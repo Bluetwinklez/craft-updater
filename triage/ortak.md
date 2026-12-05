@@ -39,7 +39,7 @@ Kaynak taraması 3 Aralık 2026 (TSİ). Linux ve macOS raporları, aynı belirti
 
 ## Ortak düzeltme kanıtı
 
-Ortak kütüphane değişikliği [PR #1](https://github.com/Bluetwinklez/craft-libs/pull/1) üzerinde. Her tüketici komutu aynı sentetik `fvar` tablosuna karşı iki aramayı da doğruladı. Tablodaki tüketici kaynak commit'leri ve bağımlılık pinleri kullanıldı. Sadece `craft-font-catalog` için yerel `[patch."https://github.com/storytold/craft-libs"]` uygulandı.
+İki düzeltme [PR #1](https://github.com/Bluetwinklez/craft-libs/pull/1) ile `main` dalına alındı. Squash commit'i [`07e94b0fb0dd17855b090d26ba2eab60063e0bbc`](https://github.com/Bluetwinklez/craft-libs/commit/07e94b0fb0dd17855b090d26ba2eab60063e0bbc). Her tüketici komutu aynı sentetik `fvar` tablosuna karşı iki aramayı da doğruladı. Tablodaki tüketici kaynak commit'leri ve bağımlılık pinleri kullanıldı. Sadece `craft-font-catalog` için yerel `[patch."https://github.com/storytold/craft-libs"]` uygulandı.
 
 | Doğrulama | Taban `36477e6f95af` | Düzeltmeyle |
 | --- | --- | --- |

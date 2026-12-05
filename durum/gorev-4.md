@@ -1,11 +1,13 @@
 # Craft Hub Görev 4 durumu
 
-3–4 Aralık 2026 (TSİ). Windows 11 x64, PowerShell ve Rust stable x86_64-pc-windows-msvc.
+3–5 Aralık 2026 (TSİ). Windows 11 x64, PowerShell ve Rust stable x86_64-pc-windows-msvc.
 
 | Depo | Taban | Sonuç |
 | --- | --- | --- |
-| craft-updater | `910876d600c392151b928ce652b90d72f73b8495` | [Triyaj PR #9](https://github.com/Bluetwinklez/craft-updater/pull/9) |
-| craft-libs | `36477e6f95af223080541ac9c2b42f58d3aeed09` | [Ortak kütüphane PR #1](https://github.com/Bluetwinklez/craft-libs/pull/1) |
+| craft-updater | `9305bf8155161746692360eb88b1932fea68a68f` | [Triyaj PR #9](https://github.com/Bluetwinklez/craft-updater/pull/9) |
+| craft-libs | `d12956345a0a58dca113edfe85cbf8ac4b27fe25` | [PR #1](https://github.com/Bluetwinklez/craft-libs/pull/1), squash `07e94b0fb0dd17855b090d26ba2eab60063e0bbc` |
+
+İlk başarısız testler kütüphanenin `36477e6f95af223080541ac9c2b42f58d3aeed09` tabanında çalıştırıldı. Son tabanın Git ağaç kimliği aynı (`9a569ce87514f9eaba0a7974e801525885e69107`). İki tüketicide sınanan düzeltmenin ağacı da PR'ın son commit'i `e3395f130821916a2ae73773276debef3f33afd5` ile aynı.
 
 ## Geçti
 
@@ -20,12 +22,11 @@
 - Taban `cargo fmt --all -- --check` denemesi Windows komut uzunluğu sınırına takıldı (işletim sistemi hatası 206).
 - Taban `cargo clippy --workspace --all-targets -- -D warnings`, `craft-develop` ve `craft-raster3d` içindeki Clippy uyarılarına takıldı. Son commit'te çalışma alanı Clippy denemesi `craft-font-manager/src/picker/rank.rs:238` uyarısında durdu. Bu kaynak dosya tabanla aynı.
 - Windows Sandbox ve Hyper-V kapalı. Windows MSI ve konuk kurulum denemeleri yapılmadı.
-- `cargo test --workspace` yeniden çalıştırılıyor. Birleşmiş ortak düzeltme SHA'sı henüz yok.
+- `cargo test --workspace` paralel derlemede Windows disk belleği hatası (1455) verdi. Tek işlemli tekrar önceki engeli geçti. Kullanıcının 5 Aralık talimatıyla test derlemesi durduruldu.
 
 ## Kalan işler
 
-- Çalışma alanı test sonucunu PR'a ekle.
-- Ortak kütüphane PR'ının squash SHA'sını [ortak bulgulara](../triage/ortak.md) kaydet. Triyaj PR'ını güncel `origin/main` üzerine alıp birleştir.
+- Kullanıcı testleri istediğinde tam çalışma alanı testini çalıştırıp sonucu kaydet.
 
 ## Beş görevden sonraki tur
 

@@ -6,12 +6,12 @@ FilmCraft Reels’in kaynak kodu [filmcraft-reels](https://github.com/Bluetwinkl
 
 | Klasör | İçerik |
 | --- | --- |
-| `catalog/` | Craft Hub kararlı ve test katalogları ile imzaları |
+| [`catalog/`](catalog/) | Craft Hub kararlı ve test katalogları ile imzaları |
 | `triage/` | [Uygulama tabloları ve ortak kütüphane incelemesi](triage/README.md) |
 | `durum/` | [Görev 4](durum/gorev-4.md) dahil görev sonuçları ve doğrulama durumu |
 | `docs/` | [Yayın kılavuzu](docs/RELEASING.md), [güncelleyici analizi](docs/craft-update-analysis.md) ve [kabul matrisi](docs/acceptance-matrix.md) |
 | `tools/` | [Yayın denetleyicisi](tools/check-release.ps1) ve WiX 5 ile örnek paket üreten [Pester testleri](tools/tests/) |
-| `test-env/` | Windows Sandbox ve VM kabul ortamı (Görev 5) |
+| [`test-env/`](test-env/) | Windows Sandbox ve VM kabul ortamı (Görev 5) |
 
 Windows PowerShell 5.1 veya PowerShell 7 ile bir klasörü denetle:
 
