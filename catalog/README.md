@@ -13,6 +13,11 @@ Komutları depo kökünden PowerShell 7 ile çalıştırın. Bakım araçları P
 5. `./catalog/validate.ps1 -Channel stable` çevrimdışı şemayı, ikonları ve imzayı; `./catalog/validate.ps1 -Channel stable -Online` ayrıca release MSI ve özet metadatasını denetler.
 6. Katalog, imza ve yeni ikonları tek commit’te PR’a koyun. Dosyaların LF baytlarını koruyun. CI doğrulama için açık anahtarları kullanır.
 
+
+Yerel doğrulamayı PowerShell gerektirmeden çalıştırmak için `python catalog/catalog_tool.py validate --channel stable` veya `--channel test` kullanın. Ağ denetimi için `--online` ekleyin. Denetim, MSI ve yayımlanmış özet listesinin GitHub indirme bağlantılarını doğrular. GitHub MSI özetiyle yayımlanan liste birlikte varsa değerleri eşleşmelidir. Bu adım yayın metadatasını denetler; MSI indirme, Authenticode ve Windows kurulum kabulünün yerine geçmez.
+
+Çevrimdışı regresyon testleri: `python -m unittest discover -s catalog -p 'test_*.py'`.
+
 Test yayını için aynı komutlarda `-Channel test` kullanın. İlk test sırası dokuz uygulamalı kataloğu korumalıdır. İkinci sıraya geçiş için önce onuncu uygulamanın MSI ve özetini test release’inde doğrulayın.
 
 Launcher yerel prova için `CRAFT_HUB_CATALOG_DIR` üzerinden doğrulanmış bir çift alabilir. Dizin `stable` veya `test` olmalı ve kardeş `icons` dizini bulunmalıdır. Test derlemesine `CRAFT_HUB_CATALOG_CHANNEL=test` verin. Kanal seçimi çalışma zamanında değiştirilemez.
