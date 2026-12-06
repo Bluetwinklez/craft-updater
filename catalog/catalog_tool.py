@@ -5,7 +5,6 @@ import base64
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
 import re
 import struct
@@ -284,17 +283,34 @@ def validate_release(app):
     require(match and not release["draft"] and not release["prerelease"], f"{repo}: no canonical stable release")
     version = ".".join(match.groups())
     wanted = app.get("msi_asset", app_id + MSI_SUFFIX).replace("{version}", version)
-    assets = {asset["name"]: asset for asset in release["assets"] if asset["state"] == "uploaded"}
-    require(wanted in assets, f"{repo}: missing {wanted}")
-    digest = assets[wanted].get("digest") or ""
-    if not digest.startswith("sha256:") or not SHA.fullmatch(digest[7:]):
-        name = app.get("checksums", "SHA256SUMS.txt")
-        require(name in assets, f"{repo}: missing digest and {name}")
-        url = f"https://github.com/{repo}/releases/download/{tag}/{name}"
-        lines = fetch(url, 1 << 20).decode().splitlines()
-        require(any(re.fullmatch(r"[0-9a-fA-F]{64}\s+\*?" + re.escape(wanted), line) for line in lines),
-                f"{repo}: checksum manifest doesn't cover {wanted}")
-    print(f"{repo}: {wanted} and SHA-256 metadata")
+    name = app.get("checksums", "SHA256SUMS.txt")
+    prefix = f"https://github.com/{repo}/releases/download/{tag}/"
+    selected = {}
+    for asset in release["assets"]:
+        filename = asset["name"]
+        if filename not in (wanted, name) or asset["state"] != "uploaded":
+            continue
+        require(filename not in selected, f"{repo}: duplicate uploaded asset {filename}")
+        require(asset["browser_download_url"] == prefix + filename, f"{repo}: unexpected download URL for {filename}")
+        require(type(asset.get("size")) is int and asset["size"] > 0, f"{repo}: invalid asset size for {filename}")
+        selected[filename] = asset
+
+    require(wanted in selected, f"{repo}: missing {wanted}")
+    digest = selected[wanted].get("digest") or ""
+    api_sha = digest[7:].lower() if isinstance(digest, str) and digest.startswith("sha256:") else ""
+    if not SHA.fullmatch(api_sha):
+        api_sha = ""
+    manifest_sha = ""
+    if name in selected:
+        lines = fetch(prefix + name, 1 << 20).decode("utf-8-sig").splitlines()
+        pattern = re.compile(r"([0-9a-fA-F]{64})[ \t]+\*?" + re.escape(wanted))
+        matches = [match[1].lower() for line in lines if (match := pattern.fullmatch(line.strip()))]
+        require(len(matches) == 1, f"{repo}: checksum manifest must contain exactly one SHA-256 for {wanted}")
+        manifest_sha = matches[0]
+        require(not api_sha or api_sha == manifest_sha, f"{repo}: GitHub and manifest SHA-256 do not agree for {wanted}")
+    require(api_sha or manifest_sha, f"{repo}: missing digest and {name}")
+    sources = "GitHub and manifest" if api_sha and manifest_sha else "GitHub" if api_sha else "manifest"
+    print(f"{repo}: {wanted}; SHA-256 metadata: {sources}")
 
 
 def validate(args):
@@ -330,7 +346,7 @@ def main():
                 command.add_argument(f"--{param}", required=True, type=Path)
             command.add_argument("--extra", type=Path)
         if name == "sign":
-            command.add_argument("--key-dir", type=Path, default=Path(os.environ["USERPROFILE"]) / ".craft-hub")
+            command.add_argument("--key-dir", type=Path, default=Path.home() / ".craft-hub")
         if name == "validate":
             command.add_argument("--online", action="store_true")
     args = parser.parse_args()
