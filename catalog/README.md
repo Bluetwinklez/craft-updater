@@ -1,4 +1,4 @@
-# Craft Hub imzalı katalog
+# Lantern imzalı katalog
 
 Kararlı kanal dokuz resmî uygulamayı içerir. Test kanalı ayrı Ed25519 anahtarına ve ayrı sıra geçmişine sahiptir. TOML dosyası kimlik, görsel ve kurulum kurallarını içerir. Sürüm ve MSI özeti her uygulamanın GitHub release’inden alınır.
 
@@ -21,6 +21,6 @@ Yayımlanmış sıra 2 pilotu için temiz Sandbox ya da VM’de aynı test Hub�
 
 ## Anahtarlar
 
-Özel anahtarlar `%USERPROFILE%\.craft-hub\catalog-signing.key` ve `%USERPROFILE%\.craft-hub\test-signing.key` konumundadır. Kullanıcı erişimine açık olan bu dosyaları sürüm kontrolüne eklemeyin. Yedeğini çevrimdışı, şifreli bir USB’de kullanıcı saklar.
+Özel anahtarlar `%USERPROFILE%\.lantern\catalog-signing.key` ve `%USERPROFILE%\.lantern\test-signing.key` konumundadır. Kullanıcı erişimine açık olan bu dosyaları sürüm kontrolüne eklemeyin. Yedeğini çevrimdışı, şifreli bir USB’de kullanıcı saklar.
 
 Bir özel anahtar kaybolur ya da ele geçirilirse yeni bir anahtar çifti oluşturun, yeni açık anahtarı gömen yeni Hub sürümü yayımlayın ve kataloğu yeni anahtarla imzalayın. Eski Hub sürümleri yeni anahtarı tanıyana kadar kendi gömülü anahtarlarıyla doğrulamaya devam eder.

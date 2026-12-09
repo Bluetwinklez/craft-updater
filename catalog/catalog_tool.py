@@ -1,4 +1,4 @@
-"""Deterministic Craft Hub catalog maintenance, invoked by the PowerShell commands."""
+"""Deterministic Lantern catalog maintenance, invoked by the PowerShell commands."""
 
 import argparse
 import base64
@@ -22,10 +22,11 @@ ROOT = Path(__file__).resolve().parent
 IDS = "pdfcraft wordcraft gridcraft deckcraft designcraft filmcraft photocraft vectorcraft figcraft".split()
 OWNER = "Bluetwinklez"
 PUBLISHER = "Learning Machines LLC"
-ICON_BASE = "https://raw.githubusercontent.com/Bluetwinklez/craft-updater/main/catalog/icons"
+ICON_BASE = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons"
 MSI_SUFFIX = "-{version}-windows-x64.msi"
 KEY_NAMES = {"stable": "catalog-signing.key", "test": "test-signing.key"}
-USER_AGENT = "craft-hub/1.0.0"
+LAUNCHER = {"id": "lantern", "name": "Lantern", "repo": "Bluetwinklez/lantern"}
+USER_AGENT = "lantern/1.0.0"
 ID = re.compile(r"[a-z][a-z0-9-]{0,79}\Z")
 REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\Z")
 GUID = re.compile(r"[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}\Z")
@@ -35,7 +36,7 @@ STABLE_VERSION = re.compile(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*
 VISUAL_FIELDS = ("id", "name", "tagline", "color", "ink_light", "ink_dark")
 OFFICIAL_FIELDS = ("former_ids", "former_names", "former_bundles", "mac_team", "mac_bundle_name",
                    "desktop_categories", "startup_wm_class")
-# Hub and the checked-in Windows install policies of the nine official apps.
+# Lantern and the checked-in Windows install policies of the nine official apps.
 RESERVED_UPGRADES = {
     "799B7328-2EAB-4C1A-8D51-674CF7FB0753",
     "EA00C367-7270-4C50-9D8B-A7A5C88AD27F",
@@ -150,8 +151,7 @@ def validate_document(doc, channel):
     require(set(doc) == {"catalog_sequence", "launcher", "apps"}, "unexpected top-level fields")
     seq = doc["catalog_sequence"]
     require(type(seq) is int and 0 < seq < 1 << 63, "catalog_sequence must be a positive signed 64-bit integer")
-    require(doc["launcher"] == {"id": "craft-hub", "name": "Craft Hub", "repo": "Bluetwinklez/craft-launcher"},
-            "launcher identity is not Craft Hub")
+    require(doc["launcher"] == LAUNCHER, "launcher identity is not Lantern")
     apps = doc["apps"]
     require(isinstance(apps, list) and 0 < len(apps) <= 64, "invalid app count")
     ids, aliases, repos, upgrades, hashes, official = set(), set(), set(), set(), set(), set()
@@ -159,7 +159,7 @@ def validate_document(doc, channel):
         app_id = app["id"]
         kind = app["kind"]
         require(kind in {"official", "community"}, f"{app_id}: invalid kind")
-        require(bool(ID.fullmatch(app_id)) and app_id not in ids and app_id not in {"craft-hub", "artcraft-launcher"},
+        require(bool(ID.fullmatch(app_id)) and app_id not in ids and app_id not in {"lantern", "craft-hub", "artcraft-launcher"},
                 f"{app_id}: invalid or duplicate id")
         ids.add(app_id)
         for key in ("name", "tagline", "publisher", "msi_publisher"):
@@ -236,8 +236,7 @@ def generate(args):
     records.extend(sorted(extra, key=lambda row: row["id"]))
     for record in records:
         icon_fields(record)
-    lines = [f"catalog_sequence = {sequence}", "", "[launcher]", 'id = "craft-hub"', 'name = "Craft Hub"',
-             'repo = "Bluetwinklez/craft-launcher"']
+    lines = [f"catalog_sequence = {sequence}", "", "[launcher]", *(f"{k} = {encoded(v)}" for k, v in LAUNCHER.items())]
     for record in records:
         lines.extend(["", "[[apps]]"])
         table(lines, {k: v for k, v in record.items() if k != "details"})
@@ -330,7 +329,7 @@ def main():
                 command.add_argument(f"--{param}", required=True, type=Path)
             command.add_argument("--extra", type=Path)
         if name == "sign":
-            command.add_argument("--key-dir", type=Path, default=Path(os.environ["USERPROFILE"]) / ".craft-hub")
+            command.add_argument("--key-dir", type=Path, default=Path(os.environ["USERPROFILE"]) / ".lantern")
         if name == "validate":
             command.add_argument("--online", action="store_true")
     args = parser.parse_args()
