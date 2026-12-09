@@ -1,6 +1,6 @@
 param([Parameter(Mandatory)] [string] $Launcher)
 $ErrorActionPreference = 'Stop'
-$directory = Join-Path $env:USERPROFILE '.craft-hub'
+$directory = Join-Path $env:USERPROFILE '.lantern'
 $user = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 
 function Protect-KeyPath([string] $Path, [switch] $Directory) {
