@@ -40,7 +40,7 @@ Düzeltmelerin upstream durumu:
 | PDFCraft "2.5" → 25 | [storytold/craft-libs#6222](https://github.com/storytold/craft-libs/pull/6222) aynı sorun ailesi, açık |
 | WordCraft otomatik kaydetme | [storytold/wordcraft#6238](https://github.com/storytold/wordcraft/issues/6238) açık; PR yok |
 
-**Karar:** Craft Hub resmî, imzalı ve güncel storytold sürümlerini kurmaya devam ediyor. Düzeltmeler upstream'de birleşince kendiliğinden gelir. Düzeltmesi upstream'de PR'ı olmayan tek madde WordCraft'taki otomatik kaydetme. Fork'taki [PR #1](https://github.com/Bluetwinklez/wordcraft/pull/1) upstream'e PR olarak açılabilir; bu, senin hesabınla üçüncü bir depoya gönderim olduğu için onayına bırakıldı.
+**Karar:** Craft Hub resmî, imzalı ve güncel storytold sürümlerini kurmaya devam ediyor. Düzeltmeler upstream'de birleşince kendiliğinden gelir. Düzeltmesi upstream'de PR'ı olmayan tek madde WordCraft'taki otomatik kaydetme. Fork'taki düzeltme upstream'e taşındı: [storytold/wordcraft#10224](https://github.com/storytold/wordcraft/pull/10224) (fmt, clippy ve `wordcraft-ui-egui` testleri 1321/1321 geçti; test düzeltme olmadan kalıyor).
 
 ## 4. Küçük işler
 
@@ -57,6 +57,6 @@ Düzeltmelerin upstream durumu:
 
 1. GitHub ödeme/harcama limiti (özel depolarda Actions için), ardından FilmCraft PR #11 testleri.
 2. GitHub 2FA onayı ("Verify 2FA now").
-3. WordCraft otomatik kaydetme düzeltmesini upstream'e PR olarak göndermek (onayın gerekli).
+3. [storytold/wordcraft#10224](https://github.com/storytold/wordcraft/pull/10224) incelemesini takip etmek (3 gün içinde yanıt beklenir).
 4. İmza sertifikası, Spotifast ve fork bağı kararları değişmedi; hepsi sende.
 5. Kabul testleri (kaldırma, resmî launcher ile yan yana çalışma) temiz bir Windows'ta hâlâ yapılmadı.
