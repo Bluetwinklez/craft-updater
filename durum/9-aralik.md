@@ -11,13 +11,15 @@ Bu tur, [kalanlar.md](kalanlar.md) ve 9 Aralık özetindeki önerilen sırayla i
 - **Sonuç:** Hub'da hata yok. Başlat menüsünden açılan Hub bu yönlendirmeyi yaşamaz.
 - Uçtan uca deneme (Hub kendini indirip kurup yeniden açıyor) 1.0.2'den 1.0.3'e geçti: bkz. bölüm 5.
 
-## 2. FilmCraft PR #11: testler çalıştırılamadı
+## 2. FilmCraft PR #11: birleşti
 
-- `filmcraft-reels` özel (private) bir depo. Bu PC'de ise Rust yok, diskte 3 GB boş yer var; derleme yapılamıyor.
-- Testler için depoya isteğe bağlı bir iş akışı eklendi: `.github/workflows/craft-hub-tests.yml` (`main`, `7e21eaa6`). Upstream iş akışlarının hepsi devre dışı bırakıldı.
-- GitHub işi başlatmadı: *"recent account payments have failed or your spending limit needs to be increased"*. Özel depolarda Actions dakikası ödeme gerektiriyor.
-- Actions eski haline, yani kapalıya getirildi. PR #11 taslak olarak kaldı ve testsiz birleştirilmedi.
-- **Yapılacak:** GitHub → Settings → Billing'de ödeme ya da harcama limitini düzelt. Sonra Actions'ı aç ve `Craft Hub tests` iş akışını `ref = hub-15/no-artcraft-discord` ile çalıştır. Kalan tek test `main`'de de kalan `perf_ui::queued_frames_do_not_poll_the_ui` ise birleştir.
+- Önce GitHub, depo özel (private) olduğu için Actions işini ödeme engeliyle başlatmadı.
+- Gizli bilgi taraması yapıldı: bütün dallar ve 4378 commit'lik geçmişte token ya da özel anahtar yok, depoda tanımlı secret da yok. Ardından `filmcraft-reels` herkese açık yapıldı ve Actions açıldı. Upstream iş akışları kapalı; yalnızca `Craft Hub tests` (`.github/workflows/craft-hub-tests.yml`) etkin.
+- `cargo test --workspace --locked --no-fail-fast -- --test-threads=2` (ubuntu-24.04):
+  - PR dalı: [run 48241170243](https://github.com/Bluetwinklez/filmcraft-reels/actions/runs/48241170243), 0 başarısız test.
+  - `main`: [run 48241176705](https://github.com/Bluetwinklez/filmcraft-reels/actions/runs/48241176705), 0 başarısız test.
+  - Daha önce yerelde kalan `perf_ui::queued_frames_do_not_poll_the_ui` iki çalışmada da geçti.
+- [PR #11](https://github.com/Bluetwinklez/filmcraft-reels/pull/11) squash ile birleşti (`61d02100`).
 
 ## 3. Düzeltmeleri fork'lardan dağıtmak: önerilmiyor
 
@@ -55,7 +57,7 @@ Düzeltmelerin upstream durumu:
 
 ## Kalanlar
 
-1. GitHub ödeme/harcama limiti (özel depolarda Actions için), ardından FilmCraft PR #11 testleri.
+1. GitHub ödeme/harcama limiti: yalnızca ileride özel bir depoda Actions gerekirse.
 2. GitHub 2FA onayı ("Verify 2FA now").
 3. [storytold/wordcraft#10224](https://github.com/storytold/wordcraft/pull/10224) incelemesini takip etmek (3 gün içinde yanıt beklenir).
 4. İmza sertifikası, Spotifast ve fork bağı kararları değişmedi; hepsi sende.
