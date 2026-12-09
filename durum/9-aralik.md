@@ -9,7 +9,7 @@ Bu tur, [kalanlar.md](kalanlar.md) ve 9 Aralık özetindeki önerilen sırayla i
 - İndirme ve Ed25519 imza doğrulaması çalıştı. Ardından Windows Installer **1619** ile durdu.
 - **Neden:** Hub'ı Claude masaüstü uygulamasının kabuğundan başlattım. Bu uygulama bir MSIX paketi. İçinden başlatılan programların `AppData` yazmaları paketin özel klasörüne (`Packages\Claude_…\LocalCache`) yönlendiriliyor. Windows Installer hizmeti bu klasörü göremediği için yol bulunamadı (`STG_E_PATHNOTFOUND`). Aynı MSI başka bir yoldan kurulunca 0 ile bitti. Hub 1.0.1'den 1.0.2'ye yükseldi.
 - **Sonuç:** Hub'da hata yok. Başlat menüsünden açılan Hub bu yönlendirmeyi yaşamaz.
-- Uçtan uca deneme (Hub kendini indirip kurup yeniden açıyor): bkz. bölüm 5.
+- Uçtan uca deneme (Hub kendini indirip kurup yeniden açıyor) 1.0.2'den 1.0.3'e geçti: bkz. bölüm 5.
 
 ## 2. FilmCraft PR #11: testler çalıştırılamadı
 
@@ -48,7 +48,10 @@ Düzeltmelerin upstream durumu:
 
 ## 5. Uçtan uca kendini güncelleme (v1.0.3)
 
-SONUC_YER_TUTUCU
+- `main`'den v1.0.3 yayını çıkarıldı (Continuous #3, elle tetiklendi; yayın 04:41 UTC).
+- Kurulu Hub 1.0.2, Claude paketinin dışında (Explorer üzerinden) otomatik güncelleme açık olarak başlatıldı.
+- **Geçti:** Hub açılışta 1.0.3'ü buldu, MSI'ı indirdi, imzayı doğruladı ve sessizce kurdu. 12 saniye sonra kendini 1.0.3 olarak yeniden açtı. `craft-hub.exe` artık 1.0.3; `failed.txt` yok.
+- Otomatik güncelleme kapalıyken (varsayılan) Hub soru penceresi gösteriyor. "Update and restart" aynı yolu çalıştırıyor.
 
 ## Kalanlar
 
