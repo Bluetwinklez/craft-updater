@@ -15,7 +15,7 @@ Komutları depo kökünden PowerShell 7 ile çalıştırın. Bakım araçları P
 
 Test yayını için aynı komutlarda `-Channel test` kullanın. İlk test sırası dokuz uygulamalı kataloğu korumalıdır. İkinci sıraya geçiş için önce onuncu uygulamanın MSI ve özetini test release’inde doğrulayın.
 
-Launcher yerel prova için `CRAFT_HUB_CATALOG_DIR` üzerinden doğrulanmış bir çift alabilir. Dizin `stable` veya `test` olmalı ve kardeş `icons` dizini bulunmalıdır. Test derlemesine `CRAFT_HUB_CATALOG_CHANNEL=test` verin. Kanal seçimi çalışma zamanında değiştirilemez.
+Launcher yerel prova için `LANTERN_CATALOG_DIR` üzerinden doğrulanmış bir çift alabilir. Dizin `stable` veya `test` olmalı ve kardeş `icons` dizini bulunmalıdır. Test derlemesine `CRAFT_HUB_CATALOG_CHANNEL=test` verin. Kanal seçimi çalışma zamanında değiştirilemez.
 
 Yayımlanmış sıra 2 pilotu için temiz Sandbox ya da VM’de aynı test Hub’ını önce ağ kapalıyken başlatın. Böylece imzalı gömülü sıra 1 ile dokuz kart açılır. Sonra ağı açıp Hub’ı yeniden başlatın ve sıra 2’den gelen onuncu programı denetleyin.
 
