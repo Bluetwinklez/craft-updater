@@ -1,0 +1,8 @@
+# Lantern announcements and alerts, signed with the channel's catalog key.
+# Each row: id, title, body, optional link (https), published and expires (RFC 3339).
+# [[announcements]]
+# id = "welcome"
+# title = "..."
+# body = "..."
+announcements = []
+alerts = []
