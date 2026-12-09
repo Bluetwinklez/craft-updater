@@ -267,6 +267,28 @@ def sign(args):
     print(f"Signed {args.channel} catalog")
 
 
+def announcements_path(channel):
+    return ROOT / channel / "launcher-announcements.toml"
+
+
+def sign_announcements(args):
+    target = announcements_path(args.channel)
+    raw = target.read_bytes()
+    document = tomllib.loads(raw.decode())
+    require(set(document) <= {"announcements", "alerts"}, "announcements file has keys other than announcements and alerts")
+    for kind in ("announcements", "alerts"):
+        rows = document.get(kind, [])
+        require(isinstance(rows, list) and len(rows) <= 20, f"{kind} must be a list of at most 20 rows")
+        for row in rows:
+            require(isinstance(row, dict) and text(row.get("id")), f"every row of {kind} needs an id")
+            require(text(row.get("title", "x")) and details_text(row.get("body", "x")), f"{row.get('id')}: bad title or body")
+            require(str(row.get("link", "https://")).startswith("https://"), f"{row.get('id')}: links must be https")
+    signature = private_key(key_file(args.channel, args.key_dir)).sign(raw)
+    verify_bytes(raw, base64.b64encode(signature), (ROOT / f"{args.channel}-public-key.pem").read_bytes())
+    target.with_suffix(".toml.sig").write_bytes(base64.b64encode(signature) + b"\n")
+    print(f"Signed {args.channel} announcements")
+
+
 def fetch(url, max_bytes):
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=30) as response:
@@ -320,7 +342,7 @@ def main():
     keys.add_argument("--launcher", required=True, type=Path)
     keys.add_argument("--key-dir", required=True, type=Path)
     keys.set_defaults(run=export_keys)
-    for name, operation in (("generate", generate), ("sign", sign), ("validate", validate)):
+    for name, operation in (("generate", generate), ("sign", sign), ("sign-announcements", sign_announcements), ("validate", validate)):
         command = commands.add_parser(name)
         command.add_argument("--channel", choices=KEY_NAMES, default="stable")
         command.set_defaults(run=operation)
@@ -328,7 +350,7 @@ def main():
             for param in ("source", "source-signature", "source-key"):
                 command.add_argument(f"--{param}", required=True, type=Path)
             command.add_argument("--extra", type=Path)
-        if name == "sign":
+        if name in ("sign", "sign-announcements"):
             command.add_argument("--key-dir", type=Path, default=Path(os.environ["USERPROFILE"]) / ".lantern")
         if name == "validate":
             command.add_argument("--online", action="store_true")

@@ -24,3 +24,19 @@ Yayımlanmış sıra 2 pilotu için temiz Sandbox ya da VM’de aynı test Hub�
 Özel anahtarlar `%USERPROFILE%\.lantern\catalog-signing.key` ve `%USERPROFILE%\.lantern\test-signing.key` konumundadır. Kullanıcı erişimine açık olan bu dosyaları sürüm kontrolüne eklemeyin. Yedeğini çevrimdışı, şifreli bir USB’de kullanıcı saklar.
 
 Bir özel anahtar kaybolur ya da ele geçirilirse yeni bir anahtar çifti oluşturun, yeni açık anahtarı gömen yeni Hub sürümü yayımlayın ve kataloğu yeni anahtarla imzalayın. Eski Hub sürümleri yeni anahtarı tanıyana kadar kendi gömülü anahtarlarıyla doğrulamaya devam eder.
+
+## Duyurular
+
+Lantern her açılışta `<kanal>/launcher-announcements.toml` dosyasını ve imzasını okur. İmzası kanalın katalog anahtarıyla doğrulanmayan dosya hiç gösterilmez. Zil menüsünde görünen duyuru için `[[announcements]]`, kullanıcının onaylaması gereken uyarı için `[[alerts]]` satırı ekleyin (`announcements = []` satırını silin):
+
+```toml
+[[announcements]]
+id = "yeni-surum"
+title = "Lantern 1.1 çıktı"
+body = "Yenilikler..."
+link = "https://github.com/Bluetwinklez/lantern/releases"
+published = "2026-12-10T09:00:00Z"
+expires = "2027-01-10T00:00:00Z"
+```
+
+Sonra `python catalog/catalog_tool.py sign-announcements --channel stable` ile imzalayın ve dosyayla imzasını aynı commit'te gönderin.
