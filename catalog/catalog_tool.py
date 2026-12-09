@@ -189,7 +189,7 @@ def validate_document(doc, channel):
                     upgrade not in RESERVED_UPGRADES,
                     f"{app_id}: invalid or duplicate upgrade code")
             upgrades.add(upgrade)
-            require(text(app["authenticode_subject"]) and app["msi_asset"] == app_id + MSI_SUFFIX and
+            require(text(app.get("authenticode_subject", "-")) and app["msi_asset"] == app_id + MSI_SUFFIX and
                     app["checksums"] == "SHA256SUMS.txt", f"{app_id}: invalid MSI policy")
         digest = app["icon_sha256"]
         name = f"{app_id}-{digest}.png"

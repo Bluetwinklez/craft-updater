@@ -1,4 +1,4 @@
-catalog_sequence = 2
+catalog_sequence = 3
 
 [launcher]
 id = "lantern"
@@ -473,3 +473,37 @@ icon_sha256 = "f87033ef0ea27a02a1012884a4f8ad8d1da9103ebb8bc6e592458728d9aad10d"
 headline = "Spotify, without the browser engine."
 about = "A native Spotify player: low memory, instant start, media keys and themes. You sign in with your Spotify account when it first starts; playback needs Spotify Premium."
 platforms = "Windows, macOS, Linux"
+
+[[apps]]
+id = "noesis"
+name = "Noesis"
+tagline = "Notes, sources and research in one workspace"
+kind = "community"
+repo = "Bluetwinklez/noesis"
+publisher = "Noesis"
+msi_publisher = "Noesis"
+upgrade_code = "3AF948AA-836B-5AD0-9FF9-727711DEDF1C"
+msi_asset = "noesis-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [91, 91, 214]
+ink_light = [64, 64, 170]
+ink_dark = [156, 156, 240]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/noesis-b5da9c2a8c9e868583799d8ac976ba86ecfce3261ded790a54ca92518841fabe.png"
+icon_sha256 = "b5da9c2a8c9e868583799d8ac976ba86ecfce3261ded790a54ca92518841fabe"
+
+[apps.details]
+headline = "Your notes. Your sources. A clearer picture."
+about = "A local-first desktop workspace: block-based notes, databases, tasks and a knowledge graph, plus research notebooks that answer with citations from your own documents. Everything works offline without an account; cloud AI is optional. Early preview, the installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps.details.features]]
+title = "Block editor"
+text = "Nested pages, slash commands, tables, math, checklists, backlinks and daily notes."
+
+[[apps.details.features]]
+title = "Source-grounded research"
+text = "Collect PDFs, DOCX, Markdown and web pages, then ask questions with answers that link back to the source."
+
+[[apps.details.features]]
+title = "Local first"
+text = "Your workspace lives on your computer and local search works without an internet connection."
