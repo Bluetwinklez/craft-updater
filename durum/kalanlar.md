@@ -1,5 +1,7 @@
 # Craft Hub · Genel durum ve kalan işler
 
+> **9 Aralık güncellemesi:** canlı güncelleme 1.0.2 → 1.0.3 doğrulandı; fork dağıtımı önerilmiyor. Ayrıntılar: [9-aralik.md](9-aralik.md).
+
 **Tarih:** 6–7 Aralık 2026 (TSİ). Bu belge bütün depolardaki bitenleri ve kalan işleri tek yerde topluyor.
 
 ## Bu turda birleşenler
