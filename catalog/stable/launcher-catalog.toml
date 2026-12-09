@@ -1,4 +1,4 @@
-catalog_sequence = 4
+catalog_sequence = 5
 
 [launcher]
 id = "lantern"
@@ -488,8 +488,8 @@ checksums = "SHA256SUMS.txt"
 color = [91, 91, 214]
 ink_light = [64, 64, 170]
 ink_dark = [156, 156, 240]
-icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/noesis-b5da9c2a8c9e868583799d8ac976ba86ecfce3261ded790a54ca92518841fabe.png"
-icon_sha256 = "b5da9c2a8c9e868583799d8ac976ba86ecfce3261ded790a54ca92518841fabe"
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/noesis-18501c1f054629b69e038b6f9d291b57b418e7beeff13cdf816ef0f3b8ece14b.png"
+icon_sha256 = "18501c1f054629b69e038b6f9d291b57b418e7beeff13cdf816ef0f3b8ece14b"
 
 [apps.details]
 headline = "Your notes. Your sources. A clearer picture."
@@ -522,8 +522,8 @@ checksums = "SHA256SUMS.txt"
 color = [249, 115, 22]
 ink_light = [180, 72, 10]
 ink_dark = [251, 160, 90]
-icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/feyzullah-ofis-e44738e2667a34976818c5e41871cd8d1fce7078dd46b5774a8c25363764dfc6.png"
-icon_sha256 = "e44738e2667a34976818c5e41871cd8d1fce7078dd46b5774a8c25363764dfc6"
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/feyzullah-ofis-9ff3f951293fa7b0304999ff475a34fcaccc487d398c8af099f7f19e87afaab4.png"
+icon_sha256 = "9ff3f951293fa7b0304999ff475a34fcaccc487d398c8af099f7f19e87afaab4"
 
 [apps.details]
 headline = "Give the team a task and watch the office get to work."
