@@ -1,4 +1,4 @@
-catalog_sequence = 3
+catalog_sequence = 4
 
 [launcher]
 id = "lantern"
@@ -507,3 +507,37 @@ text = "Collect PDFs, DOCX, Markdown and web pages, then ask questions with answ
 [[apps.details.features]]
 title = "Local first"
 text = "Your workspace lives on your computer and local search works without an internet connection."
+
+[[apps]]
+id = "feyzullah-ofis"
+name = "Feyzullah Ofis"
+tagline = "A team of AI coding agents in a pixel-art office"
+kind = "community"
+repo = "Bluetwinklez/feyzullah-office"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "75C92E7E-C393-41BD-ADA7-4AE1FD129D6D"
+msi_asset = "feyzullah-ofis-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [249, 115, 22]
+ink_light = [180, 72, 10]
+ink_dark = [251, 160, 90]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/feyzullah-ofis-e44738e2667a34976818c5e41871cd8d1fce7078dd46b5774a8c25363764dfc6.png"
+icon_sha256 = "e44738e2667a34976818c5e41871cd8d1fce7078dd46b5774a8c25363764dfc6"
+
+[apps.details]
+headline = "Give the team a task and watch the office get to work."
+about = "Brings Claude Code, Codex and Antigravity CLI sessions into one workspace with task planning, review, usage tracking and a pixel-art office that shows what each agent is doing. Needs at least one of those CLIs installed and signed in. The interface is in Turkish, and the installer is not code-signed."
+platforms = "Windows"
+
+[[apps.details.features]]
+title = "Specialist team"
+text = "Hire specialists from the bundled agent catalogs and pick the engine each one runs on."
+
+[[apps.details.features]]
+title = "Plan, review, merge"
+text = "A manager splits the task, specialists work on Git branches and results come back for review."
+
+[[apps.details.features]]
+title = "Usage at a glance"
+text = "Five-hour and weekly usage for each engine, with fallback when one runs out."
