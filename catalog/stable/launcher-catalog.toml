@@ -1,4 +1,4 @@
-catalog_sequence = 5
+catalog_sequence = 6
 
 [launcher]
 id = "lantern"
@@ -541,3 +541,37 @@ text = "A manager splits the task, specialists work on Git branches and results 
 [[apps.details.features]]
 title = "Usage at a glance"
 text = "Five-hour and weekly usage for each engine, with fallback when one runs out."
+
+[[apps]]
+id = "goodbyedpi-tr"
+name = "GoodbyeDPI-TR"
+tagline = "GoodbyeDPI setup and watchdog for Turkish networks"
+kind = "community"
+repo = "Bluetwinklez/goodbyedpi-tr"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "4E1B7C52-6A0D-4F3B-9C8E-2D5A71B3E9F4"
+msi_asset = "goodbyedpi-tr-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [14, 116, 144]
+ink_light = [8, 84, 106]
+ink_dark = [103, 199, 224]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/goodbyedpi-tr-d97d93002b09ee4da143fa0ce96de6d0373c217dd182e5030b1371f73224b68d.png"
+icon_sha256 = "d97d93002b09ee4da143fa0ce96de6d0373c217dd182e5030b1371f73224b68d"
+
+[apps.details]
+headline = "Open blocked sites without a VPN, scoped to the sites that need it."
+about = "A PowerShell installer and service manager for the official GoodbyeDPI release. It finds a working profile and DNS server for your line, applies them only to listed domains, and runs a watchdog that rolls back if the connection breaks. Open it from Lantern and choose the first menu item to install the service; it asks for administrator rights. Not a VPN: it cannot bypass IP blocks. The interface is in Turkish, and the installer is not code-signed."
+platforms = "Windows 10, Windows 11 (x64)"
+
+[[apps.details.features]]
+title = "Finds what works"
+text = "Tests safe profiles and DNS servers on your connection and installs the fastest one that opens the target sites."
+
+[[apps.details.features]]
+title = "Self-healing watchdog"
+text = "Checks the connection every 15 minutes and on network changes, and undoes a change that breaks it."
+
+[[apps.details.features]]
+title = "Diagnostics"
+text = "Explains why a site does not open (DNS, DPI or IP block) and measures each connection stage."
