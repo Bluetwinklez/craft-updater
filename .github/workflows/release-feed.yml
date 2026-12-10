@@ -1,0 +1,66 @@
+name: Release feed
+
+# Writes every catalog app's latest releases into feed/releases.toml on the `feed` branch, signed
+# with the release feed key, so Lantern reads one file instead of asking GitHub per app.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [release-published]
+  push:
+    branches: [main]
+    paths:
+      - catalog/*/launcher-catalog.toml
+      - catalog/release_feed.py
+      - catalog/release-feed-public-key.pem
+      - .github/workflows/release-feed.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install cryptography
+        run: python -m pip install --disable-pip-version-check cryptography==46.0.3
+      - name: Build the feed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python catalog/release_feed.py build --out out/releases.toml
+      - name: Compare with the published feed
+        id: compare
+        run: |
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" feed:published || true
+          if git cat-file -e published:releases.toml 2>/dev/null; then
+            git show published:releases.toml > old-releases.toml
+          fi
+          echo "action=$(python catalog/release_feed.py changed --new out/releases.toml --old old-releases.toml)" >> "$GITHUB_OUTPUT"
+      - name: Sign the feed
+        if: steps.compare.outputs.action == 'publish'
+        env:
+          RELEASE_FEED_SIGNING_KEY: ${{ secrets.RELEASE_FEED_SIGNING_KEY }}
+        run: python catalog/release_feed.py sign out/releases.toml
+      - name: Publish to the feed branch
+        if: steps.compare.outputs.action == 'publish'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b feed
+          git add releases.toml releases.toml.sig
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Release feed $(head -n1 releases.toml | cut -d'"' -f2)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" feed:feed
