@@ -1,4 +1,4 @@
-catalog_sequence = 8
+catalog_sequence = 9
 
 [launcher]
 id = "lantern"
@@ -253,4 +253,26 @@ icon_sha256 = "424495e2bf5a4ed60d5aa3e22ced0dc3c48522ec5f4eb42b2774462bc3bc8b2c"
 [apps.details]
 headline = "Design interfaces and prototypes."
 about = "A design tool for interfaces and prototypes. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps]]
+id = "lantern-film"
+name = "Lantern Film"
+tagline = "Edit video"
+kind = "community"
+repo = "Bluetwinklez/lantern-film"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "84E3CA9A-581A-56EC-A13C-B88C7F0550FB"
+msi_asset = "lantern-film-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [194, 59, 122]
+ink_light = [130, 34, 80]
+ink_dark = [255, 150, 200]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-film-1412eb92bd2f48df9997c0bd9155f867cfcde93332399a4b15d39fa79cc740d6.png"
+icon_sha256 = "1412eb92bd2f48df9997c0bd9155f867cfcde93332399a4b15d39fa79cc740d6"
+
+[apps.details]
+headline = "Edit video."
+about = "A video editor with a timeline. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
 platforms = "Windows 10, Windows 11"
