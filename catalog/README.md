@@ -40,3 +40,13 @@ expires = "2027-01-10T00:00:00Z"
 ```
 
 Sonra `python catalog/catalog_tool.py sign-announcements --channel stable` ile imzalayın ve dosyayla imzasını aynı commit'te gönderin.
+
+## Sürüm akışı
+
+Lantern, uygulamaların son sürümlerini GitHub API'sine tek tek sormadan önce `feed` dalındaki `releases.toml` dosyasını ve imzasını okur. Böylece GitHub'ın saatte 60 isteklik kimliksiz sınırına takılmaz.
+
+- `.github/workflows/release-feed.yml` 15 dakikada bir (ayrıca katalog değişince ve elle) çalışır. Her iki kanalın kataloğundaki launcher ve uygulamaların kararlı, ön sürüm ve nightly yayınlarını `catalog/release_feed.py build` ile yazar.
+- Dosya ayrı bir Ed25519 anahtarıyla imzalanır. Özel anahtar yalnızca bu deponun `RELEASE_FEED_SIGNING_KEY` secret'ında ve yedeği `%USERPROFILE%\.lantern\release-feed-signing.key` dosyasındadır. Açık anahtar `catalog/release-feed-public-key.pem` ve Lantern'in `crates/core/assets/release-feed-public-key.pem` dosyasındadır. Katalog anahtarı CI'a hiç girmez.
+- İçerik değişmediyse dosya 6 saatte bir tazelenir. Lantern 24 saatten eski akışa güvenmez ve GitHub'a döner.
+- Akış yalnızca sürüm bilgisini taşır. Lantern indirmeleri yine uygulamanın sabit deposundan kabul eder ve `SHA256SUMS.txt` ile MSI kimliğine göre denetler.
+- Bir uygulama yayınından hemen sonra akışı tazelemek için: `gh workflow run release-feed.yml -R Bluetwinklez/lantern-catalog`.
