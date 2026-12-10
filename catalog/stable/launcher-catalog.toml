@@ -1,4 +1,4 @@
-catalog_sequence = 6
+catalog_sequence = 7
 
 [launcher]
 id = "lantern"
@@ -452,27 +452,42 @@ text = "Plain .figcraft files on your own disk. SVG, PNG, JPEG, WebP and PDF in 
 title = "Your files"
 
 [[apps]]
-id = "spotifast"
-name = "Spotifast"
-tagline = "A fast, native player for Spotify"
+id = "lantern-music"
+name = "Lantern Music"
+tagline = "A fast, native player for your Spotify account"
 kind = "community"
-repo = "Bluetwinklez/spotifast"
-publisher = "Carmine Paolino"
-msi_publisher = "Carmine Paolino"
-authenticode_subject = "CN=PlentyLabs UG (haftungsbeschränkt) & Co. KG, O=PlentyLabs UG (haftungsbeschränkt) & Co. KG, L=Berlin, S=Berlin, C=DE"
-upgrade_code = "3DFFED43-88FE-4A31-9461-50BE03094316"
-msi_asset = "spotifast-{version}-windows-x64.msi"
+repo = "Bluetwinklez/lantern-music"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "D7E71626-9BF0-4BA8-A206-A2393611BF49"
+msi_asset = "lantern-music-{version}-windows-x64.msi"
 checksums = "SHA256SUMS.txt"
-color = [30, 215, 96]
-ink_light = [17, 128, 58]
-ink_dark = [92, 230, 140]
-icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/spotifast-f87033ef0ea27a02a1012884a4f8ad8d1da9103ebb8bc6e592458728d9aad10d.png"
-icon_sha256 = "f87033ef0ea27a02a1012884a4f8ad8d1da9103ebb8bc6e592458728d9aad10d"
+color = [255, 200, 97]
+ink_light = [138, 86, 8]
+ink_dark = [255, 205, 112]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-music-79f6526ccfa5051295b31733f1a7a8d0953afec49b34e89ce02dc518092ec554.png"
+icon_sha256 = "79f6526ccfa5051295b31733f1a7a8d0953afec49b34e89ce02dc518092ec554"
 
 [apps.details]
-headline = "Spotify, without the browser engine."
-about = "A native Spotify player: low memory, instant start, media keys and themes. You sign in with your Spotify account when it first starts; playback needs Spotify Premium."
-platforms = "Windows, macOS, Linux"
+headline = "Your Spotify library, in a fast native player."
+about = "A native desktop player for your Spotify account: instant start, low memory, media keys, a profile page, a sleep timer and 34 themes that work offline. Sign in with your Spotify account on first start; playback needs Spotify Premium. Built on Spotifast by Carmine Paolino. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps.details.features]]
+title = "Profile"
+text = "Your picture, plan, followers, public playlists, followed artists and top artists and songs, from the avatar menu."
+
+[[apps.details.features]]
+title = "Sleep timer"
+text = "Pause the music after 5 to 90 minutes, or when the current song ends."
+
+[[apps.details.features]]
+title = "34 themes, offline"
+text = "Gruvbox, Solarized, Kanagawa, Everforest, Catppuccin, Nord and more, separate themes for light and dark mode, and Spicetify colour schemes."
+
+[[apps.details.features]]
+title = "Spotify Connect, lyrics and visuals"
+text = "Play here or control your other devices, follow synced lyrics, and watch MilkDrop visuals or a Winamp-style mini player."
 
 [[apps]]
 id = "noesis"
