@@ -23,5 +23,5 @@ ink_dark = [185, 205, 250]
 ```
 
 4. Satır dosyasını `generate.ps1 -Channel test -Extra <ek-programlar.toml>` çağrısına ekleyin. Üretici ikon, özet ve artan sıra numarası yazar. Test anahtarıyla imzalayıp `validate.ps1 -Channel test -Online` çalıştırın.
-5. Aynı test Hub’ında önce dokuz satırlı kataloğu, sonra onuncu satırı içeren daha yüksek sırayı açın. Sandbox ya da anlık görüntülü VM’de kurulum, algılama ve açılışı sınayın. Kendinden imzalı sertifikanın yalnızca açık kısmını bu ortamın güvenilir kök ve yayıncı listelerine ekleyin.
+5. Aynı test derlemesinde önce dokuz satırlı kataloğu, sonra onuncu satırı içeren daha yüksek sırayı açın. Sandbox ya da anlık görüntülü VM’de kurulum, algılama ve açılışı sınayın. Kendinden imzalı sertifikanın yalnızca açık kısmını bu ortamın güvenilir kök ve yayıncı listelerine ekleyin.
 6. Ek uygulama satırını kaldırıp daha yüksek sırayı imzaladığınızda eski kurulum yönetilebilir kalır. Kaldırılan uygulama için kataloğa dayalı kurma ve güncelleme yetkisi sona erer. Aynı kimliği başka yayıncıya veya depoya aktarmak yeni bir uygulama kimliği gerektirir.

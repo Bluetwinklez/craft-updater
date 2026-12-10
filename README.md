@@ -1,28 +1,16 @@
-# Craft Hub takip deposu
+# lantern-catalog
 
-Craft Hub'ın kataloglarını, uygulama triyajını ve görev durumunu burada takip ediyoruz. FilmCraft Reels yayın denetimi ve Windows kabul kaynakları da bu depoda.
+[Lantern](https://github.com/Bluetwinklez/lantern) uygulamasının imzalı katalogları, duyuruları ve sürüm akışı.
 
-FilmCraft Reels’in kaynak kodu [filmcraft-reels](https://github.com/Bluetwinklez/filmcraft-reels) deposundadır. Paketlerin yayın hedefleri [kararlı yayın deposu](https://github.com/Bluetwinklez/filmcraft-releases) ve [test yayın deposu](https://github.com/Bluetwinklez/filmcraft-releases-test).
-
-| Klasör | İçerik |
+| Yol | İçerik |
 | --- | --- |
-| [`catalog/`](catalog/) | Craft Hub kararlı ve test katalogları ile imzaları |
-| `triage/` | [Uygulama tabloları ve ortak kütüphane incelemesi](triage/README.md) |
-| `durum/` | [Görev 4](durum/gorev-4.md) dahil görev sonuçları ve doğrulama durumu |
-| `docs/` | [Yayın kılavuzu](docs/RELEASING.md), [güncelleyici analizi](docs/craft-update-analysis.md) ve [kabul matrisi](docs/acceptance-matrix.md) |
-| `tools/` | [Yayın denetleyicisi](tools/check-release.ps1) ve WiX 5 ile örnek paket üreten [Pester testleri](tools/tests/) |
-| [`test-env/`](test-env/) | Windows Sandbox ve VM kabul ortamı (Görev 5) |
+| [`catalog/`](catalog/) | Kararlı ve test katalogları, imzaları, ikonlar ve bakım araçları ([kılavuz](catalog/README.md)) |
+| `.github/workflows/release-feed.yml` | `feed` dalındaki imzalı sürüm akışını üretir |
 
-Windows PowerShell 5.1 veya PowerShell 7 ile bir klasörü denetle:
+Kataloğu doğrulamak için (Python 3.11+ ve `cryptography`):
 
 ```powershell
-.\tools\check-release.ps1 -Path .\release -Tag v0.21.1
+python catalog/catalog_tool.py validate --channel stable
 ```
 
-Klasörde imzalı `filmcraft-0.21.1-windows-x64.msi` ve `SHA256SUMS.txt` bulunmalıdır. GitHub taslağı ve test kanalı örnekleri [yayın kılavuzunda](docs/RELEASING.md#normal-sürüm) yer alır.
-
-Testler için Windows'ta Pester 5 ve PATH üzerinde WiX 5 gerekir. Testler geçici ve kurulamayan örnek MSI’lar üretir.
-
-```powershell
-Invoke-Pester .\tools\tests -Output Detailed
-```
+Özel anahtarlar depoya hiç girmez.

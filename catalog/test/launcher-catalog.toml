@@ -1,4 +1,4 @@
-catalog_sequence = 3
+catalog_sequence = 4
 
 [launcher]
 id = "lantern"
@@ -450,21 +450,3 @@ title = "Hand off"
 [[apps.details.features]]
 text = "Plain .figcraft files on your own disk. SVG, PNG, JPEG, WebP and PDF in and out, and .fig files open, best effort."
 title = "Your files"
-
-[[apps]]
-id = "craft-hub-test-app"
-name = "Craft Hub Test App"
-tagline = "A signed Windows installer for the Craft Hub catalog pilot."
-kind = "community"
-repo = "Bluetwinklez/craft-hub-test-app"
-publisher = "Bluetwinklez"
-msi_publisher = "Bluetwinklez"
-authenticode_subject = "CN=Craft Hub Test App"
-upgrade_code = "E8E7E334-D5EE-40F7-98D3-0438B81E53C7"
-msi_asset = "craft-hub-test-app-{version}-windows-x64.msi"
-checksums = "SHA256SUMS.txt"
-color = [65, 83, 145]
-ink_light = [46, 66, 123]
-ink_dark = [192, 207, 255]
-icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/craft-hub-test-app-27c3a56447dbcaba5121c499a7abac2123b32d807de3f5492e3ac7fc3c34809d.png"
-icon_sha256 = "27c3a56447dbcaba5121c499a7abac2123b32d807de3f5492e3ac7fc3c34809d"
