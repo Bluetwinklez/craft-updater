@@ -1,4 +1,4 @@
-catalog_sequence = 7
+catalog_sequence = 8
 
 [launcher]
 id = "lantern"
@@ -144,3 +144,113 @@ text = "Checks the connection every 15 minutes and on network changes, and undoe
 [[apps.details.features]]
 title = "Diagnostics"
 text = "Explains why a site does not open (DNS, DPI or IP block) and measures each connection stage."
+
+[[apps]]
+id = "lantern-pdf"
+name = "Lantern PDF"
+tagline = "Read, edit and sign PDF documents"
+kind = "community"
+repo = "Bluetwinklez/lantern-pdf"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "CB66DF2A-CC32-5E02-8E5A-FB670CB5F52B"
+msi_asset = "lantern-pdf-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [224, 72, 72]
+ink_light = [150, 32, 32]
+ink_dark = [255, 140, 140]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-pdf-880f393e2a8c37ce4280517848d69b9d143763922895bd244f9d0bfa49d7c1f1.png"
+icon_sha256 = "880f393e2a8c37ce4280517848d69b9d143763922895bd244f9d0bfa49d7c1f1"
+
+[apps.details]
+headline = "Read, edit and sign PDF documents."
+about = "A desktop PDF reader and editor. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps]]
+id = "lantern-word"
+name = "Lantern Word"
+tagline = "Write and edit documents"
+kind = "community"
+repo = "Bluetwinklez/lantern-word"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "6D48BB10-9071-5F67-9C7C-9DC51E3CF754"
+msi_asset = "lantern-word-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [66, 120, 224]
+ink_light = [30, 74, 160]
+ink_dark = [140, 180, 255]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-word-a6b076f0f6721ff80e313df22e1b11dcb8cbdc3d515bc425d00536fc53b65d27.png"
+icon_sha256 = "a6b076f0f6721ff80e313df22e1b11dcb8cbdc3d515bc425d00536fc53b65d27"
+
+[apps.details]
+headline = "Write and edit documents."
+about = "A word processor for Word documents and other formats. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps]]
+id = "lantern-grid"
+name = "Lantern Grid"
+tagline = "Spreadsheets and data"
+kind = "community"
+repo = "Bluetwinklez/lantern-grid"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "459760BC-F5B4-54B8-B3DF-9BEB22DF01D6"
+msi_asset = "lantern-grid-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [46, 160, 96]
+ink_light = [20, 104, 58]
+ink_dark = [120, 214, 160]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-grid-09904539a4dc610db7442c49a204fd6cf9629c940aac4b803d2fb19687c9d224.png"
+icon_sha256 = "09904539a4dc610db7442c49a204fd6cf9629c940aac4b803d2fb19687c9d224"
+
+[apps.details]
+headline = "Spreadsheets and data."
+about = "A spreadsheet that opens Excel workbooks and other formats. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps]]
+id = "lantern-deck"
+name = "Lantern Deck"
+tagline = "Build and present slides"
+kind = "community"
+repo = "Bluetwinklez/lantern-deck"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "F38860A3-C4DE-5E85-9E30-D59D9651AF4D"
+msi_asset = "lantern-deck-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [232, 128, 44]
+ink_light = [156, 76, 12]
+ink_dark = [255, 176, 108]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-deck-9367efc324f8eef072b412e7862ccd9a1d4ed434027a5197fc572b3c9927eafd.png"
+icon_sha256 = "9367efc324f8eef072b412e7862ccd9a1d4ed434027a5197fc572b3c9927eafd"
+
+[apps.details]
+headline = "Build and present slides."
+about = "A presentation app for slides. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps]]
+id = "lantern-fig"
+name = "Lantern Fig"
+tagline = "Design interfaces and prototypes"
+kind = "community"
+repo = "Bluetwinklez/lantern-fig"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "751EBC1D-A971-5381-83FF-E7A792D50AAC"
+msi_asset = "lantern-fig-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [128, 92, 224]
+ink_light = [84, 52, 164]
+ink_dark = [186, 160, 255]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-fig-424495e2bf5a4ed60d5aa3e22ced0dc3c48522ec5f4eb42b2774462bc3bc8b2c.png"
+icon_sha256 = "424495e2bf5a4ed60d5aa3e22ced0dc3c48522ec5f4eb42b2774462bc3bc8b2c"
+
+[apps.details]
+headline = "Design interfaces and prototypes."
+about = "A design tool for interfaces and prototypes. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
