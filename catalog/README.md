@@ -23,6 +23,10 @@ Launcher yerel prova için `LANTERN_CATALOG_DIR` üzerinden doğrulanmış bir �
 
 Bir özel anahtar kaybolur ya da ele geçirilirse yeni bir anahtar çifti oluşturun, yeni açık anahtarı gömen yeni Lantern sürümü yayımlayın ve kataloğu yeni anahtarla imzalayın. Eski Lantern sürümleri yeni anahtarı tanıyana kadar kendi gömülü anahtarlarıyla doğrulamaya devam eder.
 
+## İki katalog dosyası
+
+Elle düzenlenen dosya `<kanal>/launcher-catalog.toml`. Eski Lantern sürümleri bunu okur ve dokuz paket uygulama satırını zorunlu tutar. `sign` komutu aynı dosyadan paket uygulamaları çıkarıp `<kanal>/apps-catalog.toml` dosyasını da yazar ve imzalar; güncel Lantern onu okur. Dört dosyayı (iki TOML, iki imza) aynı commit'te gönderin. `validate` ikisini de denetler.
+
 ## Duyurular
 
 Lantern her açılışta `<kanal>/launcher-announcements.toml` dosyasını ve imzasını okur. İmzası kanalın katalog anahtarıyla doğrulanmayan dosya hiç gösterilmez. Zil menüsünde görünen duyuru için `[[announcements]]`, kullanıcının onaylaması gereken uyarı için `[[alerts]]` satırı ekleyin (`announcements = []` satırını silin):

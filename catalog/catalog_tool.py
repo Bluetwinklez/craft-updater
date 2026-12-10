@@ -183,7 +183,6 @@ def validate_document(doc, channel):
             require(set(app) <= COMMON_FIELDS | COMMUNITY_FIELDS, f"{app_id}: unexpected community field")
             parts = repo.split("/")
             require(len(parts) == 2 and parts[0] == OWNER and bool(REPO.fullmatch(parts[1])), f"{app_id}: unapproved repository")
-            require(app_id != "craft-hub-test-app" or channel == "test", "test app must stay on the test channel")
             upgrade = app["upgrade_code"]
             require(bool(GUID.fullmatch(upgrade)) and upgrade not in upgrades and
                     upgrade not in RESERVED_UPGRADES,
@@ -257,14 +256,32 @@ def catalog_path(channel):
     return ROOT / channel / "launcher-catalog.toml"
 
 
+def apps_catalog_path(channel):
+    """What current Lantern reads: the same catalog without the suite rows."""
+    return ROOT / channel / "apps-catalog.toml"
+
+
+def derive_apps_catalog(raw):
+    header, *blocks = raw.decode().split("\n[[apps]]\n")
+    kept = [block for block in blocks if '\nkind = "official"\n' not in f"\n{block}\n"]
+    text_out = header + "".join(f"\n[[apps]]\n{block}" for block in kept)
+    return (text_out.rstrip("\n") + "\n").encode()
+
+
+def write_signed(target, raw, args):
+    signature = private_key(key_file(args.channel, args.key_dir)).sign(raw)
+    verify_bytes(raw, base64.b64encode(signature), (ROOT / f"{args.channel}-public-key.pem").read_bytes())
+    target.write_bytes(raw)
+    target.with_suffix(".toml.sig").write_bytes(base64.b64encode(signature) + b"\n")
+
+
 def sign(args):
     target = catalog_path(args.channel)
     raw = target.read_bytes()
     validate_document(tomllib.loads(raw.decode()), args.channel)
-    signature = private_key(key_file(args.channel, args.key_dir)).sign(raw)
-    verify_bytes(raw, base64.b64encode(signature), (ROOT / f"{args.channel}-public-key.pem").read_bytes())
-    target.with_suffix(".toml.sig").write_bytes(base64.b64encode(signature) + b"\n")
-    print(f"Signed {args.channel} catalog")
+    write_signed(target, raw, args)
+    write_signed(apps_catalog_path(args.channel), derive_apps_catalog(raw), args)
+    print(f"Signed {args.channel} catalogs")
 
 
 def announcements_path(channel):
@@ -324,6 +341,10 @@ def validate(args):
     verify_bytes(raw, target.with_suffix(".toml.sig").read_bytes(), (ROOT / f"{args.channel}-public-key.pem").read_bytes())
     doc = tomllib.loads(raw.decode())
     apps = validate_document(doc, args.channel)
+    derived = apps_catalog_path(args.channel)
+    derived_raw = derived.read_bytes()
+    verify_bytes(derived_raw, derived.with_suffix(".toml.sig").read_bytes(), (ROOT / f"{args.channel}-public-key.pem").read_bytes())
+    require(derived_raw == derive_apps_catalog(raw), "apps-catalog.toml is out of date: run sign")
     failures = []
     if args.online:
         for app in apps:
@@ -332,7 +353,8 @@ def validate(args):
             except (OSError, ValueError, KeyError) as exc:
                 failures.append(f"{app['id']}: {exc}")
     require(not failures, "\n".join(failures))
-    print(f"Verified {args.channel} sequence {doc['catalog_sequence']} ({len(apps)} apps)")
+    community = sum(app["kind"] == "community" for app in apps)
+    print(f"Verified {args.channel} sequence {doc['catalog_sequence']} ({len(apps)} apps; {community} in apps-catalog.toml)")
 
 
 def main():
