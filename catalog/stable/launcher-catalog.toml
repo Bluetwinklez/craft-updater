@@ -1,4 +1,4 @@
-catalog_sequence = 9
+catalog_sequence = 10
 
 [launcher]
 id = "lantern"
@@ -721,4 +721,26 @@ icon_sha256 = "1412eb92bd2f48df9997c0bd9155f867cfcde93332399a4b15d39fa79cc740d6"
 [apps.details]
 headline = "Edit video."
 about = "A video editor with a timeline. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps]]
+id = "lantern-design"
+name = "Lantern Design"
+tagline = "Lay out pages and publications"
+kind = "community"
+repo = "Bluetwinklez/lantern-design"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "950FEAE3-B060-5FBA-AC5E-4496961DC77A"
+msi_asset = "lantern-design-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [40, 156, 168]
+ink_light = [16, 100, 110]
+ink_dark = [120, 214, 224]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-design-08f0279954e240c52e8760da5ac07d8be2a128c4922a7d7703feda7064c64435.png"
+icon_sha256 = "08f0279954e240c52e8760da5ac07d8be2a128c4922a7d7703feda7064c64435"
+
+[apps.details]
+headline = "Lay out pages and publications."
+about = "A page layout app for publications. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
 platforms = "Windows 10, Windows 11"
