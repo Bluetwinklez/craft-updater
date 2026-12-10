@@ -1,6 +1,6 @@
 # Lantern imzalı katalog
 
-Kararlı kanal dokuz resmî uygulamayı içerir. Test kanalı ayrı Ed25519 anahtarına ve ayrı sıra geçmişine sahiptir. TOML dosyası kimlik, görsel ve kurulum kurallarını içerir. Sürüm ve MSI özeti her uygulamanın GitHub release’inden alınır.
+Kararlı kanal, eski istemciler zorunlu tuttuğu için dokuz paket uygulamayı ve topluluk uygulamalarını içerir. Test kanalı ayrı Ed25519 anahtarına ve ayrı sıra geçmişine sahiptir. TOML dosyası kimlik, görsel ve kurulum kurallarını içerir. Sürüm ve MSI özeti her uygulamanın GitHub release’inden alınır.
 
 ## Kataloğu üret ve doğrula
 
@@ -13,17 +13,15 @@ Komutları depo kökünden PowerShell 7 ile çalıştırın. Bakım araçları P
 5. `./catalog/validate.ps1 -Channel stable` çevrimdışı şemayı, ikonları ve imzayı; `./catalog/validate.ps1 -Channel stable -Online` ayrıca release MSI ve özet metadatasını denetler.
 6. Katalog, imza ve yeni ikonları tek commit’te PR’a koyun. Dosyaların LF baytlarını koruyun. CI doğrulama için açık anahtarları kullanır.
 
-Test yayını için aynı komutlarda `-Channel test` kullanın. İlk test sırası dokuz uygulamalı kataloğu korumalıdır. İkinci sıraya geçiş için önce onuncu uygulamanın MSI ve özetini test release’inde doğrulayın.
+Test yayını için aynı komutlarda `-Channel test` kullanın.
 
-Launcher yerel prova için `LANTERN_CATALOG_DIR` üzerinden doğrulanmış bir çift alabilir. Dizin `stable` veya `test` olmalı ve kardeş `icons` dizini bulunmalıdır. Test derlemesine `CRAFT_HUB_CATALOG_CHANNEL=test` verin. Kanal seçimi çalışma zamanında değiştirilemez.
-
-Yayımlanmış sıra 2 pilotu için temiz Sandbox ya da VM’de aynı test Hub’ını önce ağ kapalıyken başlatın. Böylece imzalı gömülü sıra 1 ile dokuz kart açılır. Sonra ağı açıp Hub’ı yeniden başlatın ve sıra 2’den gelen onuncu programı denetleyin.
+Launcher yerel prova için `LANTERN_CATALOG_DIR` üzerinden doğrulanmış bir çift alabilir. Dizin `stable` veya `test` olmalı ve kardeş `icons` dizini bulunmalıdır. Test derlemesine `LANTERN_CATALOG_CHANNEL=test` verin. Kanal seçimi çalışma zamanında değiştirilemez.
 
 ## Anahtarlar
 
 Özel anahtarlar `%USERPROFILE%\.lantern\catalog-signing.key` ve `%USERPROFILE%\.lantern\test-signing.key` konumundadır. Kullanıcı erişimine açık olan bu dosyaları sürüm kontrolüne eklemeyin. Yedeğini çevrimdışı, şifreli bir USB’de kullanıcı saklar.
 
-Bir özel anahtar kaybolur ya da ele geçirilirse yeni bir anahtar çifti oluşturun, yeni açık anahtarı gömen yeni Hub sürümü yayımlayın ve kataloğu yeni anahtarla imzalayın. Eski Hub sürümleri yeni anahtarı tanıyana kadar kendi gömülü anahtarlarıyla doğrulamaya devam eder.
+Bir özel anahtar kaybolur ya da ele geçirilirse yeni bir anahtar çifti oluşturun, yeni açık anahtarı gömen yeni Lantern sürümü yayımlayın ve kataloğu yeni anahtarla imzalayın. Eski Lantern sürümleri yeni anahtarı tanıyana kadar kendi gömülü anahtarlarıyla doğrulamaya devam eder.
 
 ## Duyurular
 
