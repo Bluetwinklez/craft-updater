@@ -1,4 +1,4 @@
-catalog_sequence = 10
+catalog_sequence = 11
 
 [launcher]
 id = "lantern"
@@ -297,4 +297,26 @@ icon_sha256 = "08f0279954e240c52e8760da5ac07d8be2a128c4922a7d7703feda7064c64435"
 [apps.details]
 headline = "Lay out pages and publications."
 about = "A page layout app for publications. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
+platforms = "Windows 10, Windows 11"
+
+[[apps]]
+id = "lantern-photo"
+name = "Lantern Photo"
+tagline = "Edit photos"
+kind = "community"
+repo = "Bluetwinklez/lantern-photo"
+publisher = "Bluetwinklez"
+msi_publisher = "Bluetwinklez"
+upgrade_code = "F945088F-69B7-53FA-B465-225036C6DDC2"
+msi_asset = "lantern-photo-{version}-windows-x64.msi"
+checksums = "SHA256SUMS.txt"
+color = [86, 96, 214]
+ink_light = [48, 56, 150]
+ink_dark = [170, 178, 255]
+icon_url = "https://raw.githubusercontent.com/Bluetwinklez/lantern-catalog/main/catalog/icons/lantern-photo-1486dbb9057dd383ff891ef0d48432ce94beb2bc5bf99f824b60b44a84ca7677.png"
+icon_sha256 = "1486dbb9057dd383ff891ef0d48432ce94beb2bc5bf99f824b60b44a84ca7677"
+
+[apps.details]
+headline = "Edit photos."
+about = "A photo editor with layers. Built from open-source code; licence notices are in the repository. The installer is not code-signed."
 platforms = "Windows 10, Windows 11"
